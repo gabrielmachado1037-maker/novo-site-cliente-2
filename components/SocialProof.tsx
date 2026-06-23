@@ -2,7 +2,7 @@
 
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { Quote, Star, Newspaper } from 'lucide-react'
+import { Quote, Star, Newspaper, ExternalLink, Lock } from 'lucide-react'
 
 /* ─────────────────────────────────────────
    Types
@@ -21,6 +21,7 @@ interface MediaMention {
   headline: string
   date: string
   abbr: string
+  link?: string        // URL da matéria original (undefined = sem link direto)
 }
 
 /* ─────────────────────────────────────────
@@ -66,32 +67,37 @@ const MEDIA_MENTIONS: MediaMention[] = [
   {
     outlet: 'Diário do Nordeste',
     abbr: 'DN',
-    headline: 'Leonardo Araújo deixa assessoria do Governo Elmano para disputar prefeitura de Palmácia',
-    date: 'Abr. 2024'
+    headline: 'Ex-deputado Leonardo Araújo deixará o Governo Elmano para disputar Prefeitura de Palmácia',
+    date: 'Abr. 2024',
+    link: 'https://diariodonordeste.verdesmares.com.br/pontopoder/ex-deputado-leonardo-araujo-deixara-o-governo-elmano-para-disputar-prefeitura-de-palmacia-1.3502022'
   },
   {
     outlet: 'PontoPoder',
     abbr: 'PP',
-    headline: 'Ex-deputado anuncia candidatura ao executivo municipal com foco em gestão e transparência',
-    date: 'Abr. 2024'
+    headline: 'Após não ser reeleito, Leonardo Araújo vira Assessor Especial de Assuntos Federais de Elmano',
+    date: 'Mar. 2023',
+    link: 'https://diariodonordeste.verdesmares.com.br/pontopoder/apos-nao-ser-reeleito-leonardo-araujo-vira-assessor-especial-de-assuntos-federais-de-elmano-1.3344853'
   },
   {
-    outlet: 'O Povo',
-    abbr: 'OP',
-    headline: 'ALECE aprova projeto de Leonardo Araújo que institui Semana dos Migrantes e Refugiados no CE',
-    date: '2021'
+    outlet: 'ALECE',
+    abbr: 'AL',
+    headline: 'CCJR aprova projeto de Leonardo Araújo que institui Semana dos Migrantes e Refugiados no CE',
+    date: 'Dez. 2021',
+    link: 'https://web.al.ce.gov.br/index.php/ultimas-noticias/item/99227-14122021ccjr'
   },
   {
-    outlet: 'Verdesmares',
-    abbr: 'VM',
-    headline: 'Comissão da Juventude debate empregabilidade e acesso à educação no interior cearense',
-    date: '2020'
+    outlet: 'ALECE',
+    abbr: 'AL',
+    headline: 'Secretário Leonardo Araújo aborda projetos para o Ceará no Conexão Assembleia',
+    date: '2023',
+    link: 'https://www.al.ce.gov.br/noticias/45875-secretario-leonardo-araujo-aborda-projetos-para-o-ceara-no-conexao-assembleia'
   },
   {
-    outlet: 'CE Notícias',
-    abbr: 'CN',
-    headline: 'Deputado reeleito com 64 mil votos reforça compromisso com pautas sociais e fiscalização',
-    date: '2018'
+    outlet: 'Gazeta do Povo',
+    abbr: 'GP',
+    headline: 'Eleições 2018 — Leonardo Araújo eleito Deputado Estadual pelo Ceará com 64.781 votos',
+    date: 'Out. 2018',
+    link: 'https://especiais.gazetadopovo.com.br/eleicoes/2018/resultados/municipios-ceara/deputado-estadual-candidato-leonardo-araujo-15151/'
   }
 ]
 
@@ -231,16 +237,10 @@ function TestimonialCard({ t, index, inView }: { t: Testimonial; index: number; 
    Media mention card
 ───────────────────────────────────────── */
 function MediaCard({ m, index, inView }: { m: MediaMention; index: number; inView: boolean }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.55, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex items-start gap-4 p-5 rounded-xl
-                 border border-white/[0.08] bg-navy-800/60
-                 hover:bg-navy-800 hover:border-gold-400/25
-                 transition-all duration-300 cursor-default"
-    >
+  const hasLink = Boolean(m.link)
+
+  const inner = (
+    <>
       {/* Outlet abbr badge */}
       <div className="flex-shrink-0 w-11 h-11 rounded-lg bg-gold-400/10
                       border border-gold-400/20 flex items-center justify-center
@@ -255,6 +255,11 @@ function MediaCard({ m, index, inView }: { m: MediaMention; index: number; inVie
           </span>
           <span className="text-navy-600 text-[10px]">·</span>
           <span className="text-navy-500 text-[10px]">{m.date}</span>
+          {hasLink && (
+            <span className="text-gold-400/50 text-[10px] font-medium ml-auto">
+              ver matéria ↗
+            </span>
+          )}
         </div>
         <p className="text-navy-200 text-sm leading-snug line-clamp-2
                       group-hover:text-white transition-colors duration-300">
@@ -262,11 +267,49 @@ function MediaCard({ m, index, inView }: { m: MediaMention; index: number; inVie
         </p>
       </div>
 
-      <Newspaper
-        size={14}
-        className="flex-shrink-0 text-navy-600 group-hover:text-gold-400/60
-                   transition-colors duration-300 mt-0.5"
-      />
+      {/* Icon: external link or locked */}
+      {hasLink ? (
+        <ExternalLink
+          size={14}
+          className="flex-shrink-0 text-navy-600 group-hover:text-gold-400
+                     transition-colors duration-300 mt-0.5"
+        />
+      ) : (
+        <Lock
+          size={13}
+          className="flex-shrink-0 text-navy-700 mt-0.5"
+          aria-label="Matéria sem link direto disponível"
+        />
+      )}
+    </>
+  )
+
+  const baseClass =
+    'group flex items-start gap-4 p-5 rounded-xl ' +
+    'border border-white/[0.08] bg-navy-800/60 ' +
+    'transition-all duration-300 '
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.55, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {hasLink ? (
+        <a
+          href={m.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Leia a matéria: ${m.headline} — ${m.outlet}`}
+          className={baseClass + 'hover:bg-navy-800 hover:border-gold-400/40 cursor-pointer'}
+        >
+          {inner}
+        </a>
+      ) : (
+        <div className={baseClass + 'cursor-default hover:bg-navy-800 hover:border-gold-400/10'}>
+          {inner}
+        </div>
+      )}
     </motion.div>
   )
 }
