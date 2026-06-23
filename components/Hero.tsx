@@ -120,7 +120,7 @@ function PhotoColumn() {
         <div className="relative w-full h-full rounded-3xl overflow-hidden z-10">
           {!imgError ? (
             <Image
-              src="/foto-leonardo-araujo.jpg"
+              src="/fotoleonardo.jpeg"
               alt="Deputado e Advogado Leonardo Araújo de Souza"
               fill
               priority
@@ -141,7 +141,7 @@ function PhotoColumn() {
                   Adicione a foto em
                 </p>
                 <p className="text-gold-400/70 text-[11px] font-mono mt-1">
-                  /public/foto-leonardo-araujo.jpg
+                  /public/fotoleonardo.jpeg
                 </p>
               </div>
             </div>
