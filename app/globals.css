@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&display=swap');
+
+:root {
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --navbar-height: 72px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--navbar-height);
+}
+
+body {
+  font-family: var(--font-inter);
+  background-color: #FFFFFF;
+  color: #1F2937;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Typography helpers ---------- */
+.font-display {
+  font-family: var(--font-playfair);
+}
+
+/* ---------- Gold accent line ---------- */
+.gold-line {
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: #C5A028;
+  border-radius: 2px;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar        { width: 6px; }
+::-webkit-scrollbar-track  { background: #0B1F3A; }
+::-webkit-scrollbar-thumb  { background: #C5A028; border-radius: 3px; }
+
+/* ---------- Selection ---------- */
+::selection {
+  background: #C5A028;
+  color: #0B1F3A;
+}
+
+/* ---------- Focus ring ---------- */
+:focus-visible {
+  outline: 2px solid #C5A028;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Utility: section padding ---------- */
+.section-pad {
+  padding-top: clamp(4rem, 8vw, 7rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
