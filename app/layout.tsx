@@ -11,7 +11,9 @@ export const metadata: Metadata = {
     'Advogado Eleitoral',
     'MDB Ceará',
     'Direito Municipal',
-    'Juventude Ceará'
+    'Juventude Ceará',
+    'Transparência',
+    'Direito Público Ceará'
   ],
   openGraph: {
     title: 'Leonardo Araújo — Deputado e Advogado',
